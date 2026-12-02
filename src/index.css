@@ -4,11 +4,22 @@
 
 @layer base {
   :root {
-    --paper: #f7f6f2;
-    --ink: #20211f;
-    --stone: #d8d5ce;
-    --muted: #777873;
-    --clay: #b66c50;
+    /* Colors are stored as channel triplets so Tailwind can add any opacity:
+       rgb(var(--clay-rgb) / 0.4). The hex aliases below are for plain CSS. */
+    --paper-rgb: 247 246 242;
+    --ink-rgb: 32 33 31;
+    --stone-rgb: 216 213 206;
+    --muted-rgb: 119 120 115;
+    --clay-rgb: 182 108 80;
+    --clay-deep-rgb: 156 86 60;
+    --ink-soft-rgb: 44 45 42;
+
+    --paper: rgb(var(--paper-rgb));
+    --ink: rgb(var(--ink-rgb));
+    --stone: rgb(var(--stone-rgb));
+    --muted: rgb(var(--muted-rgb));
+    --clay: rgb(var(--clay-rgb));
+    --clay-deep: rgb(var(--clay-deep-rgb));
   }
 
   * {
@@ -27,8 +38,8 @@
   }
 
   ::selection {
-    background: #b66c50;
-    color: #f7f6f2;
+    background: var(--clay);
+    color: var(--paper);
   }
 
   h1,
@@ -54,12 +65,12 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #f7f6f2;
+    background: var(--paper);
   }
   ::-webkit-scrollbar-thumb {
-    background: #d8d5ce;
+    background: var(--stone);
     border-radius: 999px;
-    border: 3px solid #f7f6f2;
+    border: 3px solid var(--paper);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #b8b4aa;
@@ -121,19 +132,21 @@
 /* ------------------------------------------------------- portfolio themes
    A theme is a pale wash and one accent, painted here rather than stored as
    images: the database only keeps a single word per student, so themes add no
-   storage rows, no uploads and no image bandwidth. Keep the pairs in step with
-   PORTFOLIO_THEMES in src/lib/types.ts. */
+   storage rows, no uploads and no image bandwidth. Each theme only swaps the
+   paper/clay channel triplets, so every utility built from them — hover
+   states, /opacity variants and selection — is retinted at once. Keep the
+   values in step with PORTFOLIO_THEMES in src/lib/types.ts. */
 [data-portfolio-theme] {
-  --t-paper: var(--paper);
-  --t-accent: var(--clay);
-  --t-accent-deep: var(--clay-deep);
-  background-color: var(--t-paper);
+  --paper-rgb: 247 246 242;
+  --clay-rgb: 182 108 80;
+  --clay-deep-rgb: 156 86 60;
+  background-color: rgb(var(--paper-rgb));
 }
 
 [data-portfolio-theme="blueprint"] {
-  --t-paper: #edf1f5;
-  --t-accent: #3e5f8a;
-  --t-accent-deep: #2f4a6d;
+  --paper-rgb: 237 241 245;
+  --clay-rgb: 62 95 138;
+  --clay-deep-rgb: 47 74 109;
   background-image:
     linear-gradient(rgba(46, 74, 109, 0.075) 1px, transparent 1px),
     linear-gradient(90deg, rgba(46, 74, 109, 0.075) 1px, transparent 1px);
@@ -141,17 +154,17 @@
 }
 
 [data-portfolio-theme="terracotta"] {
-  --t-paper: #f7efe6;
-  --t-accent: #a8553b;
-  --t-accent-deep: #8a422c;
+  --paper-rgb: 247 239 230;
+  --clay-rgb: 168 85 59;
+  --clay-deep-rgb: 138 66 44;
   background-image: radial-gradient(rgba(168, 85, 59, 0.14) 1px, transparent 1px);
   background-size: 5px 5px;
 }
 
 [data-portfolio-theme="forest"] {
-  --t-paper: #eff1e8;
-  --t-accent: #4c6349;
-  --t-accent-deep: #3a4d38;
+  --paper-rgb: 239 241 232;
+  --clay-rgb: 76 99 73;
+  --clay-deep-rgb: 58 77 56;
   background-image: repeating-linear-gradient(
     135deg,
     rgba(76, 99, 73, 0.06) 0 1px,
@@ -160,40 +173,26 @@
 }
 
 [data-portfolio-theme="graphite"] {
-  --t-paper: #f2f2f0;
-  --t-accent: #4a4a47;
-  --t-accent-deep: #333331;
+  --paper-rgb: 242 242 240;
+  --clay-rgb: 74 74 71;
+  --clay-deep-rgb: 51 51 49;
   background-image: radial-gradient(rgba(32, 33, 31, 0.14) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 
 [data-portfolio-theme="mono"] {
-  --t-paper: #fbfbfa;
-  --t-accent: #585855;
-  --t-accent-deep: #3d3d3a;
+  --paper-rgb: 251 251 250;
+  --clay-rgb: 88 88 85;
+  --clay-deep-rgb: 61 61 58;
 }
 
-/* Retint the accent and paper utilities inside a themed page only. */
-[data-portfolio-theme] .text-clay {
-  color: var(--t-accent);
+/* Selection and focus rings read the same variables, so they follow too. */
+[data-portfolio-theme] ::selection {
+  background: rgb(var(--clay-rgb));
+  color: rgb(var(--paper-rgb));
 }
-[data-portfolio-theme] .text-clay-deep {
-  color: var(--t-accent-deep);
-}
-[data-portfolio-theme] .bg-clay {
-  background-color: var(--t-accent);
-}
-[data-portfolio-theme] .bg-clay\/70 {
-  background-color: color-mix(in srgb, var(--t-accent) 70%, transparent);
-}
-[data-portfolio-theme] .border-clay {
-  border-color: var(--t-accent);
-}
-[data-portfolio-theme] .bg-paper {
-  background-color: var(--t-paper);
-}
-[data-portfolio-theme] .bg-paper\/95 {
-  background-color: color-mix(in srgb, var(--t-paper) 95%, transparent);
+[data-portfolio-theme] :focus-visible {
+  outline-color: rgb(var(--clay-rgb));
 }
 
 @media (prefers-reduced-motion: reduce) {

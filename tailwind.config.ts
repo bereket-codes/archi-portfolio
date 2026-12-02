@@ -5,13 +5,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: "#F7F6F2",
-        ink: "#20211F",
-        stone: "#D8D5CE",
-        muted: "#777873",
-        clay: "#B66C50",
-        "clay-deep": "#9C563C",
-        "ink-soft": "#2C2D2A",
+        // Channel triplets live in src/index.css, so a portfolio theme can
+        // retint every shade and opacity of the same utility (hover:text-clay,
+        // border-clay/40, bg-paper/95) without overriding class names.
+        paper: "rgb(var(--paper-rgb) / <alpha-value>)",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        stone: "rgb(var(--stone-rgb) / <alpha-value>)",
+        muted: "rgb(var(--muted-rgb) / <alpha-value>)",
+        clay: "rgb(var(--clay-rgb) / <alpha-value>)",
+        "clay-deep": "rgb(var(--clay-deep-rgb) / <alpha-value>)",
+        "ink-soft": "rgb(var(--ink-soft-rgb) / <alpha-value>)",
       },
       fontFamily: {
         display: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
