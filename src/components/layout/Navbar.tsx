@@ -54,22 +54,10 @@ export function Navbar() {
         )}
       >
         <div className="shell flex h-[68px] items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Link to="/" className="group flex items-baseline gap-2" aria-label="Archi home">
-              <span className="font-display text-[22px] font-semibold tracking-tightest">ARCHI</span>
-              <span className="hidden h-1.5 w-1.5 bg-clay transition-transform duration-500 group-hover:rotate-45 sm:block" />
-            </Link>
-            {user ? (
-              <Link
-                to="/dashboard"
-                title={`Signed in as ${accountName}`}
-                aria-label={`Signed in as ${accountName} — open your dashboard`}
-                className="flex h-7 w-7 items-center justify-center border border-ink/20 bg-ink font-display text-[10.5px] font-medium uppercase tracking-[0.04em] text-paper transition-colors duration-300 hover:border-clay hover:bg-clay"
-              >
-                {initials || "A"}
-              </Link>
-            ) : null}
-          </div>
+          <Link to="/" className="group flex items-baseline gap-2" aria-label="Archi home">
+            <span className="font-display text-[22px] font-semibold tracking-tightest">ARCHI</span>
+            <span className="hidden h-1.5 w-1.5 bg-clay transition-transform duration-500 group-hover:rotate-45 sm:block" />
+          </Link>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
             {links.map((link) => (
@@ -129,15 +117,27 @@ export function Navbar() {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="flex h-10 w-10 items-center justify-center md:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-3">
+            {user ? (
+              <Link
+                to="/dashboard"
+                title={`Signed in as ${accountName}`}
+                aria-label={`Signed in as ${accountName} — open your dashboard`}
+                className="flex h-7 w-7 items-center justify-center border border-ink/25 bg-paper font-display text-[10.5px] font-medium uppercase tracking-[0.04em] text-ink transition-colors duration-300 hover:border-clay hover:text-clay"
+              >
+                {initials || "A"}
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              className="flex h-10 w-10 items-center justify-center md:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </header>
 
