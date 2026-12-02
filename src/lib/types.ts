@@ -82,6 +82,22 @@ export interface ContactInfo {
 
 export type Visibility = "public" | "unlisted" | "draft";
 
+/**
+ * A portfolio theme is one word in the database and nothing else: the wash and
+ * the accent are pure CSS, so a student's customisation costs no storage and
+ * no image bandwidth. Add a theme here and a matching block in index.css.
+ */
+export const PORTFOLIO_THEMES = [
+  { key: "studio", label: "Studio", description: "The Archi default: warm paper, clay accents.", paper: "#F7F6F2", accent: "#B66C50" },
+  { key: "blueprint", label: "Blueprint", description: "Cool drafting paper over a fine CAD grid.", paper: "#EDF1F5", accent: "#3E5F8A" },
+  { key: "terracotta", label: "Terracotta", description: "Sun-warmed clay wash with a stippled grain.", paper: "#F7EFE6", accent: "#A8553B" },
+  { key: "forest", label: "Forest", description: "Soft sage with quiet diagonal rulings.", paper: "#EFF1E8", accent: "#4C6349" },
+  { key: "graphite", label: "Graphite", description: "Neutral grey under a dense pencil grid.", paper: "#F2F2F0", accent: "#4A4A47" },
+  { key: "mono", label: "Mono", description: "Gallery white, nothing but the work.", paper: "#FBFBFA", accent: "#585855" },
+] as const;
+
+export type PortfolioTheme = (typeof PORTFOLIO_THEMES)[number]["key"];
+
 export interface Portfolio {
   id: string;
   slug: string;
@@ -102,6 +118,7 @@ export interface Portfolio {
   projects: Project[];
   featured: boolean;
   visibility: Visibility;
+  theme?: PortfolioTheme;
   createdAt: string;
   updatedAt: string;
 }

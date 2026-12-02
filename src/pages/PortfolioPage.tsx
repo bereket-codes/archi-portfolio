@@ -98,7 +98,7 @@ export default function PortfolioPage() {
   }
 
   return (
-    <div>
+    <div data-portfolio-theme={portfolio.theme ?? "studio"} className="min-h-screen">
       {/* HEADER */}
       <section className="shell pt-10 lg:pt-14">
         <Link

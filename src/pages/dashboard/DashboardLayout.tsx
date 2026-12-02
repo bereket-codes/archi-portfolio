@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Copy, ExternalLink, GraduationCap, LayoutDashboard, Layers, LogOut, Settings, User } from "lucide-react";
 import { useArchi } from "@/lib/store";
 import { useToast } from "@/components/ui/toast";
@@ -30,7 +30,15 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 export default function DashboardLayout() {
   const { user, portfolio, signOut } = useArchi();
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+
+  // Leaving the studio lands on the homepage, not the login form: signing out
+  // is not the same request as signing in again.
+  function handleSignOut() {
+    navigate("/", { replace: true });
+    void signOut();
+  }
 
   if (!portfolio) {
     return (
@@ -114,7 +122,7 @@ export default function DashboardLayout() {
                 </Link>
                 <button
                   type="button"
-                  onClick={signOut}
+                  onClick={handleSignOut}
                   className="flex items-center gap-2 text-[12.5px] text-ink/70 hover:text-clay-deep"
                 >
                   <LogOut className="h-3.5 w-3.5" />
@@ -137,7 +145,7 @@ export default function DashboardLayout() {
                   <ExternalLink className="h-3.5 w-3.5" />
                   View portfolio
                 </Link>
-                <button type="button" onClick={signOut} className="font-display text-[12px] text-muted hover:text-clay-deep">
+                <button type="button" onClick={handleSignOut} className="font-display text-[12px] text-muted hover:text-clay-deep">
                   Sign out
                 </button>
               </div>

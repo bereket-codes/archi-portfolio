@@ -38,6 +38,8 @@ create table portfolios (
   featured        boolean not null default false,
   visibility      text not null default 'draft'
                   check (visibility in ('public', 'unlisted', 'draft')),
+  theme           text not null default 'studio'
+                  check (theme in ('studio', 'blueprint', 'terracotta', 'forest', 'graphite', 'mono')),
   is_demo         boolean not null default false,
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()

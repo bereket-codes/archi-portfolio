@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Copy, ExternalLink, Globe, Lock, EyeOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useArchi } from "@/lib/store";
-import type { Visibility } from "@/lib/types";
+import { PORTFOLIO_THEMES, type PortfolioTheme, type Visibility } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
@@ -41,6 +41,7 @@ export default function Account() {
   const [website, setWebsite] = useState(portfolio?.contact.website ?? "");
   const [slug, setSlug] = useState(portfolio?.slug ?? "");
   const [visibility, setVisibility] = useState<Visibility>(portfolio?.visibility ?? "draft");
+  const [theme, setTheme] = useState<PortfolioTheme>(portfolio?.theme ?? "studio");
 
   if (!portfolio) return null;
 
@@ -71,9 +72,10 @@ export default function Account() {
       },
       slug: nextSlug,
       visibility,
+      theme,
     });
     setSlug(nextSlug);
-    toast("Contact details and visibility saved");
+    toast("Contact details, theme and visibility saved");
   }
 
   async function copy() {
@@ -205,6 +207,56 @@ export default function Account() {
         </div>
         <p className="mt-3 text-[11.5px] text-muted">
           Your portfolio also needs at least one published project to look complete to visitors.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="border-b border-ink/15 pb-3 font-display text-[15px] font-medium">Portfolio theme</h2>
+        <p className="mt-3 max-w-xl text-[12px] leading-relaxed text-muted">
+          How your public page looks to visitors. Each theme is a background wash and one accent, drawn by the browser —
+          it adds nothing to your storage or bandwidth, so pick whichever suits the work.
+        </p>
+        <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {PORTFOLIO_THEMES.map((option) => {
+            const active = theme === option.key;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                onClick={() => setTheme(option.key)}
+                aria-pressed={active}
+                className={cn(
+                  "border p-3 text-left transition-colors",
+                  active ? "border-ink" : "border-stone hover:border-ink/30",
+                )}
+              >
+                <span
+                  className="flex h-12 w-full items-end border border-ink/10 p-2"
+                  style={{ backgroundColor: option.paper }}
+                  aria-hidden="true"
+                >
+                  <span className="h-2 w-10" style={{ backgroundColor: option.accent }} />
+                </span>
+                <span className="mt-2 flex items-start justify-between gap-2">
+                  <span>
+                    <span className="block font-display text-[13px] font-medium">{option.label}</span>
+                    <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{option.description}</span>
+                  </span>
+                  <span
+                    className={cn(
+                      "mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
+                      active ? "border-clay" : "border-stone",
+                    )}
+                  >
+                    {active ? <span className="h-2 w-2 rounded-full bg-clay" /> : null}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-[11.5px] text-muted">
+          Save changes below to apply it — then open your portfolio to see it live.
         </p>
       </section>
 

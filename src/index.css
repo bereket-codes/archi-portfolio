@@ -118,6 +118,84 @@
   }
 }
 
+/* ------------------------------------------------------- portfolio themes
+   A theme is a pale wash and one accent, painted here rather than stored as
+   images: the database only keeps a single word per student, so themes add no
+   storage rows, no uploads and no image bandwidth. Keep the pairs in step with
+   PORTFOLIO_THEMES in src/lib/types.ts. */
+[data-portfolio-theme] {
+  --t-paper: var(--paper);
+  --t-accent: var(--clay);
+  --t-accent-deep: var(--clay-deep);
+  background-color: var(--t-paper);
+}
+
+[data-portfolio-theme="blueprint"] {
+  --t-paper: #edf1f5;
+  --t-accent: #3e5f8a;
+  --t-accent-deep: #2f4a6d;
+  background-image:
+    linear-gradient(rgba(46, 74, 109, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 74, 109, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+[data-portfolio-theme="terracotta"] {
+  --t-paper: #f7efe6;
+  --t-accent: #a8553b;
+  --t-accent-deep: #8a422c;
+  background-image: radial-gradient(rgba(168, 85, 59, 0.14) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+[data-portfolio-theme="forest"] {
+  --t-paper: #eff1e8;
+  --t-accent: #4c6349;
+  --t-accent-deep: #3a4d38;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(76, 99, 73, 0.06) 0 1px,
+    transparent 1px 22px
+  );
+}
+
+[data-portfolio-theme="graphite"] {
+  --t-paper: #f2f2f0;
+  --t-accent: #4a4a47;
+  --t-accent-deep: #333331;
+  background-image: radial-gradient(rgba(32, 33, 31, 0.14) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+[data-portfolio-theme="mono"] {
+  --t-paper: #fbfbfa;
+  --t-accent: #585855;
+  --t-accent-deep: #3d3d3a;
+}
+
+/* Retint the accent and paper utilities inside a themed page only. */
+[data-portfolio-theme] .text-clay {
+  color: var(--t-accent);
+}
+[data-portfolio-theme] .text-clay-deep {
+  color: var(--t-accent-deep);
+}
+[data-portfolio-theme] .bg-clay {
+  background-color: var(--t-accent);
+}
+[data-portfolio-theme] .bg-clay\/70 {
+  background-color: color-mix(in srgb, var(--t-accent) 70%, transparent);
+}
+[data-portfolio-theme] .border-clay {
+  border-color: var(--t-accent);
+}
+[data-portfolio-theme] .bg-paper {
+  background-color: var(--t-paper);
+}
+[data-portfolio-theme] .bg-paper\/95 {
+  background-color: color-mix(in srgb, var(--t-paper) 95%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

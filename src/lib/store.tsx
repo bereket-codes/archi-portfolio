@@ -8,6 +8,7 @@ import type {
   EducationEntry,
   ExperienceEntry,
   Portfolio,
+  PortfolioTheme,
   Project,
   ProjectCategory,
   User,
@@ -56,6 +57,7 @@ interface PortfolioRow {
   contact: ContactInfo | null;
   featured: boolean;
   visibility: Visibility;
+  theme: string | null;
   is_demo: boolean;
   created_at: string;
   updated_at: string;
@@ -105,6 +107,7 @@ function toPortfolio(row: PortfolioRow): Portfolio {
       .map(toProject),
     featured: row.featured,
     visibility: row.visibility,
+    theme: (row.theme ?? "studio") as PortfolioTheme,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -129,6 +132,7 @@ function toPortfolioPatch(patch: Partial<Portfolio>) {
   if (patch.experience !== undefined) row.experience = patch.experience;
   if (patch.contact !== undefined) row.contact = patch.contact;
   if (patch.visibility !== undefined) row.visibility = patch.visibility;
+  if (patch.theme !== undefined) row.theme = patch.theme;
   return row;
 }
 
