@@ -64,7 +64,10 @@ export default function Home() {
               className="mb-8 flex items-center gap-3"
             >
               <span className="h-px w-10 bg-clay" />
-              <span className="eyebrow">Portfolio &amp; talent platform · Ethiopia</span>
+              <span className="eyebrow">
+                Architecture portfolios
+                <span className="hidden sm:inline"> · Addis Ababa</span>
+              </span>
             </motion.div>
 
             <motion.h1
@@ -122,29 +125,29 @@ export default function Home() {
 
           <div className="relative">
             <span className="absolute -left-3 top-1/2 hidden -translate-y-1/2 -rotate-90 font-display text-[10px] uppercase tracking-wider2 text-muted lg:block">
-              Selected work — 2024/26
+              Student work — 2024/26
             </span>
             <div className="relative">
               <ImageReveal
-                src="/images/hero-villa.jpg"
-                alt="Concrete courtyard villa at golden hour"
+                src="/images/drawings.jpg"
+                alt="Hand-drawn floor plans and sections with a scale rule on a studio desk"
                 className="aspect-[4/5] w-full sm:aspect-[5/6]"
               />
-              <div className="absolute -bottom-8 -left-2 w-[46%] max-w-[210px] border border-paper sm:-left-8">
+              <div className="absolute -bottom-9 -left-2 w-[42%] max-w-[200px] border-[6px] border-paper sm:-left-8">
                 <ImageReveal
-                  src="/images/interior.jpg"
-                  alt="Warm timber interior with terracotta wall"
+                  src="/images/model.jpg"
+                  alt="Chipboard and foam study model of a courtyard house at 1:100"
                   className="aspect-square w-full"
                 />
               </div>
-              <div className="absolute right-3 top-3 bg-paper/95 px-3 py-2 backdrop-blur">
-                <p className="font-display text-[10px] uppercase tracking-[0.14em] text-muted">Featured</p>
-                <p className="mt-0.5 font-display text-[12px] font-medium">Courtyard House, Bishoftu</p>
+              <div className="absolute right-3 top-3 border-l-2 border-clay bg-paper/90 px-3 py-2 backdrop-blur">
+                <p className="font-display text-[10px] uppercase tracking-[0.14em] text-clay-deep">Fig. 01</p>
+                <p className="mt-0.5 font-display text-[12px] font-medium">Plans &amp; 1:100 model</p>
               </div>
-              <div className="absolute -bottom-4 right-0 hidden max-w-[190px] text-right sm:block">
-                <p className="text-[11px] uppercase tracking-[0.12em] text-muted">Bereket Tadesse</p>
-                <p className="mt-1 text-[11px] leading-relaxed text-muted/80">5th year · EiABC</p>
-              </div>
+            </div>
+            <div className="mt-14 flex items-baseline justify-between gap-4 border-t border-stone pt-3">
+              <p className="text-[10.5px] uppercase tracking-[0.14em] text-muted">Housing study — drawings, sections, model</p>
+              <p className="hidden text-[10.5px] uppercase tracking-[0.14em] text-muted sm:block">Student work · EiABC</p>
             </div>
           </div>
         </div>
@@ -154,6 +157,7 @@ export default function Home() {
       <section className="shell pt-10 lg:pt-16">
         <Reveal>
           <SectionHeading
+            index="01"
             eyebrow="Featured portfolios"
             title={
               <>
@@ -188,10 +192,11 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="mt-24 border-y border-stone bg-[#F1EFE9]">
+      <section className="mt-24 border-y border-stone bg-surface">
         <div className="shell py-16 lg:py-24">
           <Reveal>
             <SectionHeading
+              index="02"
               eyebrow="Explore architectural work"
               title="Six disciplines. One place to look."
               description="Filter by the kind of work you are hiring for, from housing to landscape strategy."
@@ -244,9 +249,9 @@ export default function Home() {
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               ))}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-5">
-                <p className="font-display text-[10px] uppercase tracking-wider2 text-paper/70">Now viewing</p>
-                <p className="mt-1 font-display text-lg text-paper">{activeCategory}</p>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-paper/90 to-transparent p-5">
+                <p className="font-display text-[10px] uppercase tracking-wider2 text-ink/60">Now viewing</p>
+                <p className="mt-1 font-display text-lg text-ink">{activeCategory}</p>
               </div>
             </div>
           </div>
@@ -256,7 +261,7 @@ export default function Home() {
       {/* HOW IT WORKS */}
       <section className="shell py-20 lg:py-28">
         <Reveal>
-          <SectionHeading eyebrow="How Archi works" title="Four steps from studio desk to opportunity." />
+          <SectionHeading index="03" eyebrow="How Archi works" title="Four steps from studio desk to opportunity." />
         </Reveal>
         <div className="mt-14 grid gap-px bg-stone sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
@@ -286,6 +291,7 @@ export default function Home() {
       <section className="shell">
         <Reveal>
           <SectionHeading
+            index="04"
             eyebrow="Emerging talent"
             title="Students and graduates open to work."
             description="A shortlist of portfolios currently looking for internships, junior roles or freelance commissions."
@@ -316,14 +322,14 @@ export default function Home() {
                 <h2 className="mt-5 max-w-2xl text-display-lg font-medium">
                   Show the work.
                   <br />
-                  Let the work <span className="font-editorial font-normal italic text-clay">speak</span>.
+                  Let the work <span className="font-editorial font-normal italic text-clay-ink">speak</span>.
                 </h2>
                 <p className="mt-6 max-w-md text-[14.5px] leading-relaxed text-paper/60">
                   Publish your projects in an afternoon. Get a portfolio URL you can put on a CV, in an email or on a
                   Behance profile.
                 </p>
                 <div className="mt-9 flex flex-wrap gap-3">
-                  <ButtonLink to="/signup" size="lg" variant="clay" className="gap-2">
+                  <ButtonLink to="/signup" size="lg" variant="dark" className="gap-2">
                     Create your portfolio
                     <ArrowRight className="h-4 w-4" />
                   </ButtonLink>

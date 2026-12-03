@@ -37,7 +37,7 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
       <select
         ref={ref}
         className={cn(
-          "h-12 w-full appearance-none border border-ink/15 bg-paper bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23777873%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 font-sans text-[14px] text-ink transition-colors duration-200 hover:border-ink/30 focus:border-ink focus:outline-none",
+          "h-12 w-full appearance-none border border-ink/15 bg-paper bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23A09B90%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-[length:14px] bg-[right_1rem_center] bg-no-repeat px-4 pr-10 font-sans text-[14px] text-ink transition-colors duration-200 hover:border-ink/30 focus:border-ink focus:outline-none",
           className,
         )}
         {...props}

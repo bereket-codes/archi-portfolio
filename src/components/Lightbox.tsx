@@ -46,7 +46,7 @@ export function Lightbox({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[80] flex flex-col bg-ink/96 text-paper"
+      className="fixed inset-0 z-[80] flex flex-col bg-paper/95 text-ink"
       role="dialog"
       aria-modal="true"
       aria-label={title ? `${title} — image viewer` : "Image viewer"}
@@ -54,17 +54,17 @@ export function Lightbox({
     >
       <div className="flex items-center justify-between px-5 py-4 sm:px-8">
         <div className="min-w-0">
-          <p className="font-display text-[11px] uppercase tracking-wider2 text-paper/50">{title ?? "Gallery"}</p>
-          {image?.caption ? <p className="mt-1 truncate font-display text-[13px] text-paper/85">{image.caption}</p> : null}
+          <p className="font-display text-[11px] uppercase tracking-wider2 text-ink/50">{title ?? "Gallery"}</p>
+          {image?.caption ? <p className="mt-1 truncate font-display text-[13px] text-ink/85">{image.caption}</p> : null}
         </div>
         <div className="flex items-center gap-4">
-          <span className="font-display text-[12px] tabular-nums text-paper/60">
+          <span className="font-display text-[12px] tabular-nums text-ink/60">
             {String(current + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center border border-paper/20 transition-colors hover:bg-paper hover:text-ink"
+            className="flex h-10 w-10 items-center justify-center border border-ink/20 transition-colors hover:bg-ink hover:text-paper"
             aria-label="Close image viewer"
           >
             <X className="h-4 w-4" />
@@ -95,7 +95,7 @@ export function Lightbox({
                 event.stopPropagation();
                 prev();
               }}
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-paper/20 bg-ink/40 backdrop-blur transition-colors hover:bg-paper hover:text-ink sm:left-6"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-ink/20 bg-paper/60 backdrop-blur transition-colors hover:bg-ink hover:text-paper sm:left-6"
               aria-label="Previous image"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -106,7 +106,7 @@ export function Lightbox({
                 event.stopPropagation();
                 next();
               }}
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-paper/20 bg-ink/40 backdrop-blur transition-colors hover:bg-paper hover:text-ink sm:right-6"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-ink/20 bg-paper/60 backdrop-blur transition-colors hover:bg-ink hover:text-paper sm:right-6"
               aria-label="Next image"
             >
               <ArrowRight className="h-4 w-4" />
@@ -124,7 +124,7 @@ export function Lightbox({
               onClick={() => setCurrent(itemIndex)}
               className={cn(
                 "h-14 w-20 shrink-0 overflow-hidden border transition-opacity",
-                itemIndex === current ? "border-paper opacity-100" : "border-transparent opacity-45 hover:opacity-80",
+                itemIndex === current ? "border-ink opacity-100" : "border-transparent opacity-45 hover:opacity-80",
               )}
               aria-label={`Show image ${itemIndex + 1}`}
               aria-current={itemIndex === current}

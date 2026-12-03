@@ -2,13 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { User as SupabaseUser } from "@supabase/supabase-js";
 import { CONFIG_ERROR, isSupabaseConfigured, supabase } from "./supabase";
 import { SEED_PORTFOLIOS } from "./seed";
+import { normalizeConfig } from "@/portfolio/config";
 import type {
   AcademicLevel,
   ContactInfo,
   EducationEntry,
   ExperienceEntry,
   Portfolio,
-  PortfolioTheme,
   Project,
   ProjectCategory,
   User,
@@ -58,6 +58,9 @@ interface PortfolioRow {
   featured: boolean;
   visibility: Visibility;
   theme: string | null;
+  config: unknown;
+  draft_config: unknown;
+  previous_config: unknown;
   is_demo: boolean;
   created_at: string;
   updated_at: string;
@@ -107,7 +110,9 @@ function toPortfolio(row: PortfolioRow): Portfolio {
       .map(toProject),
     featured: row.featured,
     visibility: row.visibility,
-    theme: (row.theme ?? "studio") as PortfolioTheme,
+    config: normalizeConfig(row.config, row.theme),
+    draftConfig: row.draft_config ? normalizeConfig(row.draft_config, row.theme) : null,
+    previousConfig: row.previous_config ? normalizeConfig(row.previous_config, row.theme) : null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -132,7 +137,9 @@ function toPortfolioPatch(patch: Partial<Portfolio>) {
   if (patch.experience !== undefined) row.experience = patch.experience;
   if (patch.contact !== undefined) row.contact = patch.contact;
   if (patch.visibility !== undefined) row.visibility = patch.visibility;
-  if (patch.theme !== undefined) row.theme = patch.theme;
+  if (patch.config !== undefined) row.config = patch.config;
+  if (patch.draftConfig !== undefined) row.draft_config = patch.draftConfig;
+  if (patch.previousConfig !== undefined) row.previous_config = patch.previousConfig;
   return row;
 }
 
@@ -234,9 +241,12 @@ export function ArchiProvider({ children }: { children: ReactNode }) {
 
   /** Every non-draft portfolio, with its projects. Powers Explore and the home page. */
   const refreshPublic = useCallback(async () => {
+    // Public rows never fetch draft_config: private studio drafts stay private.
     const { data, error: queryError } = await supabase
       .from("portfolios")
-      .select("*, projects(*)")
+      .select(
+        "id, owner_id, slug, name, title, university, level, graduation_year, location, about, cover, specializations, software, skills, education, experience, contact, featured, visibility, theme, config, is_demo, created_at, updated_at, projects(*)",
+      )
       .neq("visibility", "draft")
       .order("updated_at", { ascending: false });
 

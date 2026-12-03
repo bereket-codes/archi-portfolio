@@ -1,4 +1,5 @@
 import type { EducationEntry, ExperienceEntry, Portfolio, Project, User } from "./types";
+import { configForTheme, THEME_KEYS } from "@/portfolio/config";
 
 const img = (name: string) => `/images/${name}.jpg`;
 
@@ -67,8 +68,8 @@ const projects: Record<string, Project[]> = {
       ],
       tools: ["AutoCAD", "Rhino", "Illustrator", "InDesign"],
       role: "Urban design, massing study and masterplan drawings",
-      cover: img("urban"),
-      images: [img("urban"), img("drawings"), img("model")],
+      cover: img("plan"),
+      images: [img("plan"), img("urban"), img("drawings")],
     }),
     project({
       id: "bt-3",
@@ -235,8 +236,8 @@ const projects: Record<string, Project[]> = {
       objectives: ["Filter hillside runoff", "Keep visitors off the soil", "Zero irrigation after establishment"],
       tools: ["AutoCAD", "SketchUp", "Photoshop", "Illustrator"],
       role: "Landscape design and planting plan",
-      cover: img("landscape"),
-      images: [img("landscape"), img("model"), img("drawings")],
+      cover: img("section"),
+      images: [img("section"), img("landscape"), img("model")],
     }),
     project({
       id: "sb-2",
@@ -429,7 +430,7 @@ const projects: Record<string, Project[]> = {
   ],
 };
 
-export const SEED_PORTFOLIOS: Portfolio[] = [
+const SEED_BASE: Omit<Portfolio, "config" | "draftConfig" | "previousConfig">[] = [
   {
     id: "p-bereket",
     slug: "bereket-tadesse",
@@ -441,7 +442,7 @@ export const SEED_PORTFOLIOS: Portfolio[] = [
     location: "Addis Ababa, Ethiopia",
     about:
       "I am a fifth-year architecture student at EiABC interested in housing, courtyards and the quiet space between buildings. My work moves between drawing, physical models and visualization, always starting with how a place is actually used. Currently looking for a studio internship in Addis Ababa or remotely.",
-    cover: img("hero-villa"),
+    cover: img("model"),
     specializations: ["Residential", "Urban Planning", "3D Visualization"],
     software: ["AutoCAD", "SketchUp", "Rhino", "Lumion", "Photoshop", "InDesign"],
     skills: ["Concept design", "Physical modelling", "Technical drawing", "Site analysis", "Visualization"],
@@ -522,7 +523,7 @@ export const SEED_PORTFOLIOS: Portfolio[] = [
     location: "Bahir Dar, Ethiopia",
     about:
       "Urban planner focused on river and lake edges, informal settlement upgrading and flood-resilient public space. I map first, design second.",
-    cover: img("landscape"),
+    cover: img("plan"),
     specializations: ["Urban Planning", "Landscape Architecture"],
     software: ["AutoCAD", "ArcGIS", "Illustrator", "InDesign"],
     skills: ["Masterplanning", "GIS mapping", "Community consultation", "Phasing strategy"],
@@ -552,7 +553,7 @@ export const SEED_PORTFOLIOS: Portfolio[] = [
     location: "Addis Ababa, Ethiopia",
     about:
       "Landscape architecture student working with wetlands, reeds and the messy edges where the city meets water. Comfortable with planting plans, gradients and long sections.",
-    cover: img("landscape"),
+    cover: img("section"),
     specializations: ["Landscape Architecture"],
     software: ["AutoCAD", "SketchUp", "Photoshop", "Illustrator"],
     skills: ["Planting design", "Grading", "Site ecology", "Hand drawing"],
@@ -703,6 +704,14 @@ export const SEED_PORTFOLIOS: Portfolio[] = [
   },
 ];
 
+/** The bundled demo set shows off all five Studio layouts. */
+export const SEED_PORTFOLIOS: Portfolio[] = SEED_BASE.map((portfolio, index) => ({
+  ...portfolio,
+  config: configForTheme(THEME_KEYS[index % THEME_KEYS.length]),
+  draftConfig: null,
+  previousConfig: null,
+}));
+
 export const DEMO_USER: User & { password: string } = {
   id: "u-demo",
   email: "student@archi.et",
@@ -734,6 +743,9 @@ export function emptyPortfolio(user: { id: string; name: string; email: string }
     projects: [],
     featured: false,
     visibility: "draft",
+    config: configForTheme("obsidian"),
+    draftConfig: null,
+    previousConfig: null,
     createdAt: now,
     updatedAt: now,
   };

@@ -56,17 +56,17 @@ export default function Overview() {
       </div>
 
       {/* Completion */}
-      <section className="grid gap-8 border border-stone bg-[#F1EFE9] p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-12">
+      <section className="grid gap-8 border border-stone bg-surface p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-12">
         <div className="flex items-center gap-5">
           <div className="relative h-24 w-24 shrink-0">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-              <circle cx="50" cy="50" r="44" fill="none" stroke="#D8D5CE" strokeWidth="4" />
+              <circle cx="50" cy="50" r="44" fill="none" stroke="rgb(var(--stone-rgb))" strokeWidth="4" />
               <circle
                 cx="50"
                 cy="50"
                 r="44"
                 fill="none"
-                stroke="#B66C50"
+                stroke="rgb(var(--clay-rgb))"
                 strokeWidth="4"
                 strokeDasharray={`${(percent / 100) * 276.5} 276.5`}
                 strokeLinecap="butt"

@@ -12,6 +12,19 @@ const links = [
   { to: "/about", label: "About" },
 ];
 
+function AccountChip({ name, initials }: { name: string; initials: string }) {
+  return (
+    <Link
+      to="/dashboard"
+      title={`Signed in as ${name}`}
+      aria-label={`Signed in as ${name} — open your dashboard`}
+      className="flex h-7 w-7 shrink-0 items-center justify-center border border-ink/25 bg-paper font-display text-[10.5px] font-medium uppercase tracking-[0.04em] text-ink transition-colors duration-300 hover:border-clay hover:text-clay"
+    >
+      {initials || "A"}
+    </Link>
+  );
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -50,13 +63,22 @@ export function Navbar() {
       <header
         className={cn(
           "sticky top-0 z-50 transition-all duration-500 ease-architectural",
-          scrolled ? "border-b border-stone/80 bg-paper/92 backdrop-blur-md" : "border-b border-transparent bg-paper",
+          scrolled ? "border-b border-stone/80 bg-paper/95 backdrop-blur-md" : "border-b border-transparent bg-paper",
         )}
       >
+        <div className="h-[2px] w-full bg-clay/80" aria-hidden />
         <div className="shell flex h-[68px] items-center justify-between gap-6">
-          <Link to="/" className="group flex items-baseline gap-2" aria-label="Archi home">
-            <span className="font-display text-[22px] font-semibold tracking-tightest">ARCHI</span>
-            <span className="hidden h-1.5 w-1.5 bg-clay transition-transform duration-500 group-hover:rotate-45 sm:block" />
+          <Link to="/" className="group flex items-center gap-4" aria-label="Archi home">
+            <span className="flex items-baseline gap-2">
+              <span className="font-display text-[22px] font-semibold tracking-tightest">ARCHI</span>
+              <span className="hidden h-1.5 w-1.5 bg-clay transition-transform duration-500 group-hover:rotate-45 sm:block" />
+            </span>
+            <span className="hidden h-6 w-px bg-stone lg:block" aria-hidden />
+            <span className="hidden font-display text-[9.5px] uppercase leading-[1.6] tracking-[0.18em] text-muted lg:block">
+              Architecture
+              <br />
+              Ethiopia
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -96,6 +118,7 @@ export function Navbar() {
                     My portfolio
                   </Link>
                 ) : null}
+                <AccountChip name={accountName} initials={initials} />
                 <ButtonLink to="/dashboard" size="sm" variant="primary" className="gap-1.5">
                   Dashboard
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -117,17 +140,8 @@ export function Navbar() {
             )}
           </div>
 
-          <div className="flex items-center gap-3">
-            {user ? (
-              <Link
-                to="/dashboard"
-                title={`Signed in as ${accountName}`}
-                aria-label={`Signed in as ${accountName} — open your dashboard`}
-                className="flex h-7 w-7 items-center justify-center border border-ink/25 bg-paper font-display text-[10.5px] font-medium uppercase tracking-[0.04em] text-ink transition-colors duration-300 hover:border-clay hover:text-clay"
-              >
-                {initials || "A"}
-              </Link>
-            ) : null}
+          <div className="flex items-center gap-3 md:hidden">
+            {user ? <AccountChip name={accountName} initials={initials} /> : null}
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
@@ -148,7 +162,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-[68px] z-40 flex flex-col bg-paper md:hidden"
+            className="fixed inset-0 top-[70px] z-40 flex flex-col bg-paper md:hidden"
           >
             <nav className="shell flex flex-1 flex-col justify-between py-10" aria-label="Mobile">
               <div className="flex flex-col">

@@ -105,7 +105,7 @@ export default function Explore() {
       <section className="border-b border-stone">
         <div className="shell pb-10 pt-12 lg:pb-14 lg:pt-16">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
+            <div className="max-w-3xl">
               <div className="mb-4 flex items-center gap-3">
                 <span className="h-px w-8 bg-clay" />
                 <span className="eyebrow">Explore portfolios</span>
@@ -113,7 +113,9 @@ export default function Explore() {
               <h1 className="text-display-lg font-medium">
                 Architectural work,
                 <br />
-                <span className="font-editorial font-normal italic text-clay">by the people</span> who made it.
+                <span className="font-editorial font-normal italic text-clay">by the people</span>
+                <br />
+                who made it.
               </h1>
               <p className="mt-5 max-w-lg text-[14.5px] leading-relaxed text-muted">
                 Browse published portfolios from architecture students and graduates. Filter by discipline, software or
@@ -236,7 +238,7 @@ export default function Explore() {
                 </div>
               </div>
 
-              <div className="mt-8 border border-stone bg-[#F1EFE9] p-5">
+              <div className="mt-8 border border-stone bg-surface p-5">
                 <p className="font-display text-[13px] font-medium">Hiring for a studio?</p>
                 <p className="mt-2 text-[12px] leading-relaxed text-muted">
                   Shortlist portfolios and contact students directly. No account needed to browse.

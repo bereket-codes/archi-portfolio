@@ -23,9 +23,15 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-stone bg-paper">
+    <footer className="mt-24 border-t border-stone bg-surface">
       <div className="shell py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <p
+          aria-hidden
+          className="select-none border-b border-stone/70 pb-8 font-display text-[clamp(3.25rem,11vw,8.5rem)] font-semibold leading-[0.85] tracking-tightest text-ink/[0.07]"
+        >
+          ARCHI
+        </p>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link to="/" className="font-display text-[26px] font-semibold tracking-tightest">
               ARCHI

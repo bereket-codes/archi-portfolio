@@ -2,15 +2,20 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "outline" | "ghost" | "clay" | "quiet";
+type Variant = "primary" | "ink" | "dark" | "outline" | "ghost" | "quiet";
 type Size = "sm" | "md" | "lg" | "icon";
 
 const base =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap font-display font-medium tracking-[0.02em] transition-all duration-300 ease-architectural disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-ink-soft",
-  clay: "bg-clay text-paper hover:bg-clay-deep",
+  // Clay is the platform's action colour: warm, architectural, and never the
+  // near-white slab that made every page read like a generic dashboard.
+  primary: "bg-clay text-paper hover:bg-clay-deep",
+  // Inverted fill, for use on the pale editorial panels.
+  ink: "bg-ink text-paper hover:bg-ink-soft",
+  // Charcoal fill, for the pale panels where an ink fill would disappear.
+  dark: "bg-paper text-ink hover:bg-stone",
   outline: "border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper",
   ghost: "bg-transparent text-ink hover:bg-stone/50",
   quiet: "bg-stone/40 text-ink hover:bg-stone/70",

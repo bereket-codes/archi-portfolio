@@ -24,7 +24,7 @@ export default function VerifyEmail() {
       quote="The model is finished when you stop noticing it."
       attribution="Archi — studio notes"
     >
-      <div className="border border-stone bg-[#F1EFE9] p-6">
+      <div className="border border-stone bg-surface p-6">
         <div className="flex h-11 w-11 items-center justify-center border border-ink/15 bg-paper text-clay">
           <MailCheck className="h-5 w-5" />
         </div>

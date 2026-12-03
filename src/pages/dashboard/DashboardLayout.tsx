@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Copy, ExternalLink, GraduationCap, LayoutDashboard, Layers, LogOut, Settings, User } from "lucide-react";
+import { Copy, ExternalLink, GraduationCap, LayoutDashboard, Layers, LogOut, Palette, Settings, User } from "lucide-react";
 import { useArchi } from "@/lib/store";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,7 @@ const navItems = [
   { to: "/dashboard/projects", label: "Projects", icon: Layers, end: false },
   { to: "/dashboard/profile", label: "Profile", icon: User, end: false },
   { to: "/dashboard/education", label: "Education & experience", icon: GraduationCap, end: false },
+  { to: "/studio", label: "Portfolio Studio", icon: Palette, end: false },
   { to: "/dashboard/account", label: "Contact & visibility", icon: Settings, end: false },
 ];
 
@@ -90,8 +91,11 @@ export default function DashboardLayout() {
                 </button>
               </div>
 
-              <nav className="mt-7 flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0" aria-label="Dashboard">
-                {navItems.map((item) => {
+              <nav
+                className="mt-7 flex gap-1 overflow-x-auto border-t border-stone/70 pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t-0 lg:pb-0"
+                aria-label="Dashboard"
+              >
+                {navItems.map((item, position) => {
                   const Icon = item.icon;
                   return (
                     <NavLink
@@ -100,13 +104,26 @@ export default function DashboardLayout() {
                       end={item.end}
                       className={({ isActive }) =>
                         cn(
-                          "flex shrink-0 items-center gap-2.5 whitespace-nowrap px-3 py-2.5 text-[12.5px] transition-colors duration-200",
-                          isActive ? "bg-ink text-paper" : "text-ink/70 hover:bg-stone/40 hover:text-ink",
+                          "flex shrink-0 items-center gap-2.5 whitespace-nowrap border-b border-stone/60 px-3 py-3 font-display text-[12.5px] transition-colors duration-200 lg:px-0",
+                          isActive ? "text-ink" : "text-ink/60 hover:text-ink",
                         )
                       }
                     >
-                      <Icon className="h-3.5 w-3.5" />
-                      {item.label}
+                      {({ isActive }) => (
+                        <>
+                          <span
+                            className={cn(
+                              "text-[10px] tabular-nums tracking-[0.06em]",
+                              isActive ? "text-clay" : "text-muted/60",
+                            )}
+                          >
+                            {String(position + 1).padStart(2, "0")}
+                          </span>
+                          <Icon className="h-3.5 w-3.5" />
+                          {item.label}
+                          {isActive ? <span className="ml-auto hidden h-1.5 w-1.5 bg-clay lg:block" aria-hidden /> : null}
+                        </>
+                      )}
                     </NavLink>
                   );
                 })}

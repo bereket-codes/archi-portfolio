@@ -5,20 +5,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Channel triplets live in src/index.css, so a portfolio theme can
-        // retint every shade and opacity of the same utility (hover:text-clay,
-        // border-clay/40, bg-paper/95) without overriding class names.
+        // Channel triplets live in src/index.css, so portfolio themes and the
+        // platform palette can retint every shade and opacity of the same
+        // utility (hover:text-clay, border-clay/40, bg-paper/95).
         paper: "rgb(var(--paper-rgb) / <alpha-value>)",
+        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
         ink: "rgb(var(--ink-rgb) / <alpha-value>)",
         stone: "rgb(var(--stone-rgb) / <alpha-value>)",
         muted: "rgb(var(--muted-rgb) / <alpha-value>)",
         clay: "rgb(var(--clay-rgb) / <alpha-value>)",
         "clay-deep": "rgb(var(--clay-deep-rgb) / <alpha-value>)",
+        "clay-ink": "rgb(var(--clay-ink-rgb) / <alpha-value>)",
         "ink-soft": "rgb(var(--ink-soft-rgb) / <alpha-value>)",
+        // Portfolio layout tokens — set inline from the saved theme config.
+        pf: {
+          bg: "rgb(var(--pf-bg-rgb) / <alpha-value>)",
+          surface: "rgb(var(--pf-surface-rgb) / <alpha-value>)",
+          text: "rgb(var(--pf-text-rgb) / <alpha-value>)",
+          muted: "rgb(var(--pf-muted-rgb) / <alpha-value>)",
+          line: "rgb(var(--pf-line-rgb) / <alpha-value>)",
+          accent: "rgb(var(--pf-accent-rgb) / <alpha-value>)",
+        },
       },
       fontFamily: {
         display: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
         editorial: ['"Playfair Display"', "Georgia", "serif"],
+        instrument: ['"Instrument Serif"', "Georgia", "serif"],
+        grotesk: ['"Space Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       letterSpacing: {

@@ -40,6 +40,10 @@ create table portfolios (
                   check (visibility in ('public', 'unlisted', 'draft')),
   theme           text not null default 'studio'
                   check (theme in ('studio', 'blueprint', 'terracotta', 'forest', 'graphite', 'mono')),
+  -- Portfolio Studio: the published design and a private draft of the next one.
+  config          jsonb not null default '{}'::jsonb,
+  draft_config    jsonb,
+  previous_config jsonb,
   is_demo         boolean not null default false,
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now()

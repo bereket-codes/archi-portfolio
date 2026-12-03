@@ -68,7 +68,7 @@ export default function ResetPassword() {
           </Link>
         </AuthSuccess>
       ) : !user ? (
-        <div className="border border-stone bg-[#F1EFE9] p-6">
+        <div className="border border-stone bg-surface p-6">
           <p className="font-display text-[15px] font-medium">This page needs a valid reset link</p>
           <p className="mt-2 text-[13px] leading-relaxed text-muted">
             Open the link we emailed you, which signs you in for one password change. Links expire after an hour.

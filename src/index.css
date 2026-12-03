@@ -4,22 +4,37 @@
 
 @layer base {
   :root {
-    /* Colors are stored as channel triplets so Tailwind can add any opacity:
-       rgb(var(--clay-rgb) / 0.4). The hex aliases below are for plain CSS. */
-    --paper-rgb: 247 246 242;
-    --ink-rgb: 32 33 31;
-    --stone-rgb: 216 213 206;
-    --muted-rgb: 119 120 115;
-    --clay-rgb: 182 108 80;
-    --clay-deep-rgb: 156 86 60;
-    --ink-soft-rgb: 44 45 42;
+    /* Warm, architectural dark surfaces — the platform's primary identity.
+       Values are channel triplets so Tailwind can append any opacity:
+       rgb(var(--clay-rgb) / 0.4). The hex aliases are for plain CSS. */
+    --paper-rgb: 32 33 31; /* #20211F — deep charcoal page */
+    --surface-rgb: 41 42 39; /* #292A27 — card and panel surface */
+    --ink-rgb: 240 237 229; /* #F0EDE5 — primary text */
+    --stone-rgb: 58 57 52; /* #3A3934 — hairlines, placeholders */
+    --muted-rgb: 160 155 144; /* #A09B90 — secondary text */
+    --clay-rgb: 208 138 107; /* #D08A6B — accent */
+    --clay-deep-rgb: 226 158 128; /* #E29E80 — accent on dark, errors */
+    --ink-soft-rgb: 224 220 211; /* #E0DCD3 — hover of the light buttons */
+    --clay-ink-rgb: 156 86 60; /* #9C563C — accent on a light panel */
 
     --paper: rgb(var(--paper-rgb));
+    --surface: rgb(var(--surface-rgb));
     --ink: rgb(var(--ink-rgb));
     --stone: rgb(var(--stone-rgb));
     --muted: rgb(var(--muted-rgb));
     --clay: rgb(var(--clay-rgb));
     --clay-deep: rgb(var(--clay-deep-rgb));
+    --clay-ink: rgb(var(--clay-ink-rgb));
+
+    /* Portfolio Studio defaults; every public page overrides these inline. */
+    --pf-bg-rgb: 27 28 25;
+    --pf-surface-rgb: 37 38 35;
+    --pf-text-rgb: 240 237 229;
+    --pf-muted-rgb: 169 165 155;
+    --pf-line-rgb: 51 52 47;
+    --pf-accent-rgb: 208 138 107;
+
+    color-scheme: dark;
   }
 
   * {
@@ -73,7 +88,7 @@
     border: 3px solid var(--paper);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #b8b4aa;
+    background: var(--muted);
   }
 
   input,
@@ -116,11 +131,11 @@
   }
   .skeleton::after {
     content: "";
-    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/50 to-transparent;
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-ink/10 to-transparent;
   }
 
   .paper-grain {
-    background-image: radial-gradient(rgba(32, 33, 31, 0.045) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(240, 237, 229, 0.045) 1px, transparent 1px);
     background-size: 4px 4px;
   }
 
@@ -129,70 +144,41 @@
   }
 }
 
-/* ------------------------------------------------------- portfolio themes
-   A theme is a pale wash and one accent, painted here rather than stored as
-   images: the database only keeps a single word per student, so themes add no
-   storage rows, no uploads and no image bandwidth. Each theme only swaps the
-   paper/clay channel triplets, so every utility built from them — hover
-   states, /opacity variants and selection — is retinted at once. Keep the
-   values in step with PORTFOLIO_THEMES in src/lib/types.ts. */
+/* ------------------------------------------------------ portfolio themes
+   The five layouts read their colours from the --pf-* channel triplets that
+   PortfolioRenderer sets inline. Nothing here is theme-specific, so a new
+   palette needs no CSS. Sizes use container units so the same layout holds up
+   in the studio's desktop, tablet and mobile preview frames. The renderer
+   keeps --pf-unit in step with its own width. */
 [data-portfolio-theme] {
-  --paper-rgb: 247 246 242;
-  --clay-rgb: 182 108 80;
-  --clay-deep-rgb: 156 86 60;
-  background-color: rgb(var(--paper-rgb));
+  --pf-unit: 100vw;
+  background-color: rgb(var(--pf-bg-rgb));
+  color: rgb(var(--pf-text-rgb));
 }
 
-[data-portfolio-theme="blueprint"] {
-  --paper-rgb: 237 241 245;
-  --clay-rgb: 62 95 138;
-  --clay-deep-rgb: 47 74 109;
-  background-image:
-    linear-gradient(rgba(46, 74, 109, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(46, 74, 109, 0.075) 1px, transparent 1px);
-  background-size: 28px 28px;
+[data-pf-scale="compact"] {
+  --pf-display: clamp(2rem, calc(var(--pf-unit) * 0.046), 4.2rem);
+  --pf-h2: clamp(1.5rem, calc(var(--pf-unit) * 0.024), 2.3rem);
 }
 
-[data-portfolio-theme="terracotta"] {
-  --paper-rgb: 247 239 230;
-  --clay-rgb: 168 85 59;
-  --clay-deep-rgb: 138 66 44;
-  background-image: radial-gradient(rgba(168, 85, 59, 0.14) 1px, transparent 1px);
-  background-size: 5px 5px;
+[data-pf-scale="balanced"] {
+  --pf-display: clamp(2.4rem, calc(var(--pf-unit) * 0.06), 5.6rem);
+  --pf-h2: clamp(1.7rem, calc(var(--pf-unit) * 0.03), 3.1rem);
 }
 
-[data-portfolio-theme="forest"] {
-  --paper-rgb: 239 241 232;
-  --clay-rgb: 76 99 73;
-  --clay-deep-rgb: 58 77 56;
-  background-image: repeating-linear-gradient(
-    135deg,
-    rgba(76, 99, 73, 0.06) 0 1px,
-    transparent 1px 22px
-  );
+[data-pf-scale="grand"] {
+  --pf-display: clamp(2.8rem, calc(var(--pf-unit) * 0.074), 7rem);
+  --pf-h2: clamp(2rem, calc(var(--pf-unit) * 0.036), 3.7rem);
 }
 
-[data-portfolio-theme="graphite"] {
-  --paper-rgb: 242 242 240;
-  --clay-rgb: 74 74 71;
-  --clay-deep-rgb: 51 51 49;
-  background-image: radial-gradient(rgba(32, 33, 31, 0.14) 1px, transparent 1px);
-  background-size: 3px 3px;
+[data-portfolio-theme] ::selection,
+[data-portfolio-theme]::selection {
+  background: rgb(var(--pf-accent-rgb));
+  color: rgb(var(--pf-bg-rgb));
 }
 
-[data-portfolio-theme="mono"] {
-  --paper-rgb: 251 251 250;
-  --clay-rgb: 88 88 85;
-  --clay-deep-rgb: 61 61 58;
-}
-
-/* Selection and focus rings read the same variables, so they follow too. */
-[data-portfolio-theme] ::selection {
-  background: rgb(var(--clay-rgb));
-  color: rgb(var(--paper-rgb));
-}
 [data-portfolio-theme] :focus-visible {
-  outline-color: rgb(var(--clay-rgb));
+  outline-color: rgb(var(--pf-accent-rgb));
 }
 
 @media (prefers-reduced-motion: reduce) {

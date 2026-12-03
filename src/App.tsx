@@ -19,10 +19,21 @@ import ProjectEditor from "@/pages/dashboard/ProjectEditor";
 import Profile from "@/pages/dashboard/Profile";
 import Education from "@/pages/dashboard/Education";
 import Account from "@/pages/dashboard/Account";
+import Studio from "@/pages/Studio";
 
 export default function App() {
   return (
     <Routes>
+      {/* The Studio is its own environment: full-bleed preview, no dashboard chrome. */}
+      <Route
+        path="studio"
+        element={
+          <RequireAuth>
+            <Studio />
+          </RequireAuth>
+        }
+      />
+
       <Route element={<RootLayout />}>
         <Route index element={<Home />} />
         <Route path="explore" element={<Explore />} />

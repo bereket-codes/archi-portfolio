@@ -106,7 +106,7 @@ export default function Projects() {
                       </Button>
                       <Button
                         size="sm"
-                        variant="clay"
+                        variant="primary"
                         onClick={() => {
                           deleteProject(portfolio.id, project.id);
                           setConfirmId(null);

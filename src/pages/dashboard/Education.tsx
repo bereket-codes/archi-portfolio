@@ -92,7 +92,7 @@ export default function Education() {
           </div>
 
           {showEdu ? (
-            <div className="mt-4 space-y-3 border border-stone bg-[#F1EFE9] p-4">
+            <div className="mt-4 space-y-3 border border-stone bg-surface p-4">
               <div>
                 <Label htmlFor="edu-program">Programme</Label>
                 <Input
@@ -205,7 +205,7 @@ export default function Education() {
           </div>
 
           {showExp ? (
-            <div className="mt-4 space-y-3 border border-stone bg-[#F1EFE9] p-4">
+            <div className="mt-4 space-y-3 border border-stone bg-surface p-4">
               <div>
                 <Label htmlFor="exp-role">Role</Label>
                 <Input

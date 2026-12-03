@@ -125,7 +125,7 @@ export default function Signup() {
         </div>
         <div>
           <label className="flex cursor-pointer items-start gap-3 text-[12.5px] leading-relaxed text-ink/70">
-            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[#20211F]" {...register("terms")} />
+            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-clay" {...register("terms")} />
             <span>
               I agree to the{" "}
               <Link to="/terms" className="underline underline-offset-4">

@@ -12,7 +12,7 @@ export function Badge({
   const tones = {
     stone: "bg-stone/60 text-ink/80",
     ink: "bg-ink text-paper",
-    clay: "bg-clay/12 text-clay-deep",
+    clay: "bg-clay/15 text-clay-deep",
     outline: "border border-ink/15 text-ink/70",
   } as const;
   return (
@@ -34,12 +34,14 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function SectionHeading({
   eyebrow,
+  index,
   title,
   description,
   action,
   className,
 }: {
   eyebrow?: string;
+  index?: string;
   title: React.ReactNode;
   description?: string;
   action?: React.ReactNode;
@@ -50,7 +52,8 @@ export function SectionHeading({
       <div className="max-w-2xl">
         {eyebrow ? (
           <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-8 bg-clay" />
+            {index ? <span className="font-display text-[11px] tabular-nums tracking-[0.08em] text-clay">{index}</span> : null}
+            <span className="h-px w-8 bg-clay/70" />
             <span className="eyebrow">{eyebrow}</span>
           </div>
         ) : null}
